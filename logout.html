@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>ChefBot | Logout</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+body{
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:
+    linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.35)),
+    url("bg_new.jpg");
+  background-size:cover;
+  background-position:center;
+}
+
+.box{
+  background:rgba(255,255,255,0.8);
+  backdrop-filter: blur(8px);
+  padding:50px;
+  border-radius:26px;
+  text-align:center;
+  box-shadow:0 30px 60px rgba(0,0,0,0.35);
+}
+
+.box h2{
+  font-size:2rem;
+  margin-bottom:12px;
+}
+
+.box p{
+  font-size:1rem;
+  color:#374151;
+  margin-bottom:30px;
+}
+
+.box button{
+  background:#111;
+  color:white;
+  border:none;
+  padding:12px 26px;
+  border-radius:22px;
+  cursor:pointer;
+  font-weight:600;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+  <h2>Logged Out Successfully</h2>
+  <p>You have been safely logged out of ChefBot</p>
+  <button onclick="goHome()">Go to Home</button>
+</div>
+
+<script>
+/* CLEAR SESSION DATA */
+localStorage.clear();
+
+/* REDIRECT AFTER 2 SECONDS */
+setTimeout(() => {
+  window.location.href = "index.html";
+}, 2000);
+
+function goHome(){
+  window.location.href = "index.html";
+}
+</script>
+
+</body>
+</html>
+
+
+
+
+

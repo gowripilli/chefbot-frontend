@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>ChefBot | Expiry Alerts</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+body{
+  min-height:100vh;
+  background:
+    linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.35)),
+    url("bg_new.jpg");
+  background-size:cover;
+  background-position:center;
+  color:#111;
+}
+
+/* HEADER */
+.header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:18px 50px;
+  background:rgba(255,255,255,0.75);
+  backdrop-filter: blur(8px);
+  box-shadow:0 10px 30px rgba(0,0,0,0.25);
+}
+
+.header h1{
+  font-size:1.6rem;
+}
+
+.header button{
+  background:#111;
+  color:white;
+  border:none;
+  padding:10px 20px;
+  border-radius:22px;
+  cursor:pointer;
+}
+
+/* MAIN */
+.main{
+  max-width:1000px;
+  margin:60px auto 80px;
+}
+
+/* INFO */
+.info{
+  background:rgba(255,255,255,0.78);
+  backdrop-filter: blur(8px);
+  padding:30px;
+  border-radius:26px;
+  text-align:center;
+  box-shadow:0 20px 40px rgba(0,0,0,0.3);
+  margin-bottom:40px;
+}
+
+.info h2{
+  font-size:2.2rem;
+}
+
+.info p{
+  margin-top:10px;
+  color:#374151;
+}
+
+/* GRID */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:30px;
+}
+
+/* CARD */
+.card{
+  background:rgba(255,255,255,0.78);
+  backdrop-filter: blur(8px);
+  padding:26px;
+  border-radius:24px;
+  box-shadow:0 20px 40px rgba(0,0,0,0.3);
+}
+
+.card h3{
+  font-size:1.3rem;
+}
+
+.card p{
+  margin-top:8px;
+  font-size:0.95rem;
+  color:#374151;
+}
+
+input[type="date"]{
+  margin-top:12px;
+  padding:8px;
+  border-radius:10px;
+  border:1px solid #ccc;
+}
+
+.alert{
+  margin-top:12px;
+  font-weight:600;
+}
+
+.safe{
+  color:#16a34a;
+}
+
+.warning{
+  color:#f59e0b;
+}
+
+.danger{
+  color:#ef4444;
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <h1>⏰ Expiry Alerts</h1>
+  <button onclick="goDashboard()">← Dashboard</button>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+  <!-- INFO -->
+  <div class="info">
+    <h2>Ingredient Expiry Tracker</h2>
+    <p>Stay alert and reduce food wastage</p>
+  </div>
+
+  <!-- ALERT GRID -->
+  <div class="grid" id="alertGrid"></div>
+
+</div>
+
+<script src="script.js"></script>
+
+<script>
+const pantry = JSON.parse(localStorage.getItem("chefbotPantry")) || [];
+const grid = document.getElementById("alertGrid");
+
+function daysBetween(date1, date2){
+  const diff = date2 - date1;
+  return Math.ceil(diff / (1000 * 60 * 60 * 24));
+}
+
+function showAlerts(){
+  grid.innerHTML = "";
+
+  if(pantry.length === 0){
+    grid.innerHTML = "<p style='color:white;text-align:center;'>No pantry items found.</p>";
+    return;
+  }
+
+  pantry.forEach(item => {
+    const card = document.createElement("div");
+    card.className = "card";
+
+    card.innerHTML = `
+      <h3>${item}</h3>
+      <p>Select expiry date:</p>
+      <input type="date" onchange="checkExpiry(this, '${item}')">
+      <div class="alert" id="alert-${item.replace(/\s+/g,'')}"></div>
+    `;
+
+    grid.appendChild(card);
+  });
+}
+
+function checkExpiry(input, item){
+  const today = new Date();
+  const expiry = new Date(input.value);
+  const days = daysBetween(today, expiry);
+
+  const alertBox = document.getElementById(
+    "alert-" + item.replace(/\s+/g,'')
+  );
+
+  if(days > 7){
+    alertBox.innerHTML = "✅ Safe to use";
+    alertBox.className = "alert safe";
+  } else if(days > 2){
+    alertBox.innerHTML = "⚠ Use soon (" + days + " days left)";
+    alertBox.className = "alert warning";
+  } else {
+    alertBox.innerHTML = "❌ Expiring very soon!";
+    alertBox.className = "alert danger";
+  }
+}
+
+function goDashboard(){
+  window.location.href = "dashboard.html";
+}
+
+showAlerts();
+</script>
+
+</body>
+</html>
+
+
+
+

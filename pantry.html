@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>ChefBot | Pantry Tracker</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+body{
+  min-height:100vh;
+  background:
+    linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.35)),
+    url("bg_new.jpg");
+  background-size:cover;
+  background-position:center;
+  color:#111;
+}
+
+/* HEADER */
+.header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:18px 50px;
+  background:rgba(255,255,255,0.75);
+  backdrop-filter: blur(8px);
+  box-shadow:0 10px 30px rgba(0,0,0,0.25);
+}
+
+.header h1{
+  font-size:1.6rem;
+}
+
+.header button{
+  background:#111;
+  color:white;
+  border:none;
+  padding:10px 20px;
+  border-radius:22px;
+  cursor:pointer;
+}
+
+/* MAIN */
+.main{
+  max-width:900px;
+  margin:60px auto;
+  padding:40px;
+  background:rgba(255,255,255,0.75);
+  backdrop-filter: blur(8px);
+  border-radius:26px;
+  box-shadow:0 25px 50px rgba(0,0,0,0.3);
+}
+
+/* TITLE */
+.main h2{
+  text-align:center;
+  font-size:2rem;
+  margin-bottom:10px;
+}
+
+.main p{
+  text-align:center;
+  color:#374151;
+  margin-bottom:30px;
+}
+
+/* INPUT */
+.input-box{
+  display:flex;
+  gap:12px;
+  margin-bottom:30px;
+}
+
+.input-box input{
+  flex:1;
+  padding:12px;
+  border-radius:12px;
+  border:1px solid #ccc;
+}
+
+.input-box button{
+  background:#22c55e;
+  color:white;
+  border:none;
+  padding:12px 22px;
+  border-radius:12px;
+  cursor:pointer;
+  font-weight:600;
+}
+
+/* LIST */
+ul{
+  list-style:none;
+}
+
+li{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:12px 16px;
+  background:#f9fafb;
+  border-radius:12px;
+  margin-bottom:12px;
+}
+
+li button{
+  background:#ef4444;
+  color:white;
+  border:none;
+  padding:6px 14px;
+  border-radius:12px;
+  cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <h1>📦 Pantry Tracker</h1>
+  <button onclick="goDashboard()">← Dashboard</button>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+  <h2>Your Ingredients</h2>
+  <p>Add the ingredients you currently have at home</p>
+
+  <div class="input-box">
+    <input type="text" id="ingredientInput" placeholder="Enter ingredient (e.g. Tomato)">
+    <button onclick="addIngredient()">Add</button>
+  </div>
+
+  <ul id="ingredientList"></ul>
+</div>
+
+<script src="script.js"></script>
+
+<script>
+let ingredients = JSON.parse(localStorage.getItem("chefbotPantry")) || [];
+
+function displayIngredients(){
+  const list = document.getElementById("ingredientList");
+  list.innerHTML = "";
+
+  ingredients.forEach((item, index) => {
+    const li = document.createElement("li");
+    li.innerHTML = `
+      <span>${item}</span>
+      <button onclick="removeIngredient(${index})">Remove</button>
+    `;
+    list.appendChild(li);
+  });
+
+  localStorage.setItem("chefbotPantry", JSON.stringify(ingredients));
+}
+
+function addIngredient(){
+  const input = document.getElementById("ingredientInput");
+  const value = input.value.trim();
+
+  if(value === "") return;
+
+  ingredients.push(value);
+  input.value = "";
+  displayIngredients();
+}
+
+function removeIngredient(index){
+  ingredients.splice(index,1);
+  displayIngredients();
+}
+
+function goDashboard(){
+  window.location.href = "dashboard.html";
+}
+
+displayIngredients();
+</script>
+
+</body>
+</html>
+

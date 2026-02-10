@@ -1,0 +1,2146 @@
+#####################index.html##########################
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>ChefBot | index</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+body{
+  min-height:100vh;
+  background:
+    linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.35)),
+    url("bg_new.jpg");
+  background-size:cover;
+  background-position:center;
+  background-repeat:no-repeat;
+  color:#111;
+}
+
+/* HERO */
+.hero{
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:40px;
+}
+
+/* WHITE TRANSPARENT BOX */
+.hero-box{
+  background: rgba(255, 255, 255, 0.75);   /* transparent white */
+  backdrop-filter: blur(8px);             /* glass effect */
+  -webkit-backdrop-filter: blur(8px);
+  padding:60px;
+  border-radius:26px;
+  max-width:720px;
+  width:100%;
+  box-shadow:0 30px 60px rgba(0,0,0,0.35);
+}
+
+.hero-box h1{
+  font-size:3.2rem;
+  margin-bottom:12px;
+  color:#111;
+}
+
+.hero-box p{
+  font-size:1.1rem;
+  margin-bottom:30px;
+  color:#374151;
+}
+
+/* BUTTONS */
+.btn{
+  padding:14px 36px;
+  border-radius:30px;
+  border:none;
+  font-weight:600;
+  cursor:pointer;
+  font-size:1rem;
+}
+
+.login{
+  background:#111;
+  color:white;
+}
+
+.register{
+  background:#22c55e;
+  color:white;
+  margin-left:14px;
+}
+
+/* FEATURES */
+.features{
+  display:flex;
+  justify-content:center;
+  gap:36px;
+  padding:80px 20px;
+  flex-wrap:wrap;
+}
+
+.card{
+  background:rgba(255,255,255,0.75);
+  backdrop-filter: blur(6px);
+  width:260px;
+  padding:36px;
+  border-radius:22px;
+  text-align:center;
+  box-shadow:0 20px 40px rgba(0,0,0,0.3);
+  color:#111;
+}
+
+.card span{
+  font-size:40px;
+}
+
+.card h3{
+  margin-top:12px;
+  font-size:1.2rem;
+}
+
+.card p{
+  font-size:0.95rem;
+  margin-top:6px;
+  color:#374151;
+}
+</style>
+</head>
+
+<body>
+
+<!-- HERO SECTION -->
+<section class="hero">
+  <div class="hero-box">
+    <h1>ChefBot 🍳</h1>
+    <p>AI-powered recipes & smart pantry assistant</p>
+
+    <button class="btn login" onclick="goLogin()">Login</button>
+    <button class="btn register" onclick="goRegister()">Register</button>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features">
+  <div class="card">
+    <span>🥗</span>
+    <h3>Ingredient-Based Recipes</h3>
+    <p>Cook with what you already have</p>
+  </div>
+
+  <div class="card">
+    <span>📦</span>
+    <h3>Smart Pantry</h3>
+    <p>Track items before they expire</p>
+  </div>
+
+  <div class="card">
+    <span>🤖</span>
+    <h3>AI Recommendations</h3>
+    <p>Personalized food suggestions</p>
+  </div>
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>
+
+
+
+
+#######################################login.html####################33
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>ChefBot | Login</title>
+    <link rel="stylesheet" href="login.css">
+</head>
+<body>
+
+<div class="overlay">
+    <div class="login-card">
+        <h1>ChefBot 🍳</h1>
+        <p class="subtitle">AI-powered recipes & smart pantry assistant</p>
+
+        <form onsubmit="loginUser(event)">
+            <input type="email" id="email" placeholder="Email" required>
+            <input type="password" id="password" placeholder="Password" required>
+            <button type="submit" class="login-btn">Login</button>
+        </form>
+
+        <p class="link-text">
+            Don’t have an account?
+            <span onclick="goRegister()">Register</span>
+        </p>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
+
+
+
+
+####################################register.html####################
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>ChefBot | Register</title>
+    <link rel="stylesheet" href="login.css">
+</head>
+<body>
+
+<div class="overlay">
+    <div class="login-card">
+        <h1>ChefBot 🍳</h1>
+        <p class="subtitle">Create your ChefBot account</p>
+
+        <form>
+            <input type="text" placeholder="Username" required>
+            <input type="email" placeholder="Email" required>
+            <input type="password" placeholder="Password" required>
+            <input type="password" placeholder="Confirm Password" required>
+            <button type="submit" class="login-btn">Register</button>
+        </form>
+
+        <p class="link-text">
+            Already have an account?
+            <span onclick="goLogin()">Login</span>
+        </p>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
+
+
+
+
+#######################################dashboard.html##############################
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>ChefBot | Dashboard</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+body{
+  min-height:100vh;
+  background:
+    linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.35)),
+    url("bg_new.jpg");
+  background-size:cover;
+  background-position:center;
+  color:#111;
+}
+
+/* HEADER */
+.header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:18px 50px;
+  background:rgba(255,255,255,0.75);
+  backdrop-filter: blur(8px);
+  box-shadow:0 10px 30px rgba(0,0,0,0.25);
+}
+
+.header h1{
+  font-size:1.8rem;
+}
+
+.header-right{
+  display:flex;
+  align-items:center;
+  gap:16px;
+}
+
+.profile-box{
+  background:rgba(255,255,255,0.85);
+  padding:8px 18px;
+  border-radius:22px;
+  font-weight:600;
+  cursor:pointer;
+}
+
+.logout-btn{
+  background:#ef4444;
+  border:none;
+  padding:10px 22px;
+  border-radius:22px;
+  color:white;
+  font-weight:600;
+  cursor:pointer;
+}
+
+/* MAIN */
+.main{
+  max-width:1200px;
+  margin:auto;
+  padding:60px 40px 80px;
+}
+
+/* WELCOME */
+.welcome{
+  background:rgba(255,255,255,0.78);
+  backdrop-filter: blur(8px);
+  padding:32px;
+  border-radius:26px;
+  text-align:center;
+  box-shadow:0 20px 40px rgba(0,0,0,0.3);
+  margin-bottom:50px;
+}
+
+.welcome h2{
+  font-size:2.3rem;
+}
+
+.welcome p{
+  margin-top:10px;
+  font-size:1.05rem;
+  color:#374151;
+}
+
+/* SECTION TITLE */
+.section-title{
+  font-size:1.6rem;
+  margin:30px 0 20px 8px;
+  color:white;
+}
+
+/* GRID */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:32px;
+}
+
+/* CARD */
+.card{
+  background:rgba(255,255,255,0.78);
+  backdrop-filter: blur(8px);
+  padding:32px;
+  border-radius:24px;
+  text-align:center;
+  cursor:pointer;
+  box-shadow:0 20px 45px rgba(0,0,0,0.3);
+  transition:transform 0.3s;
+}
+
+.card:hover{
+  transform:translateY(-8px);
+}
+
+.card span{
+  font-size:42px;
+}
+
+.card h3{
+  margin-top:14px;
+  font-size:1.25rem;
+}
+
+.card p{
+  margin-top:8px;
+  font-size:0.95rem;
+  color:#374151;
+}
+
+/* FOOTER */
+.footer-note{
+  margin-top:60px;
+  text-align:center;
+  font-size:0.95rem;
+  color:#e5e7eb;
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <h1>ChefBot 🍳</h1>
+
+  <div class="header-right">
+    <div class="profile-box" onclick="goProfile()">👤 Profile</div>
+    <button class="logout-btn" onclick="logout()">Logout</button>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+  <div class="welcome">
+    <h2>Welcome to ChefBot Dashboard</h2>
+    <p>Manage ingredients, plan meals, and explore AI-powered recipes</p>
+  </div>
+
+  <h3 class="section-title">Core Features</h3>
+  <div class="grid">
+    <div class="card" onclick="goPantry()">
+      <span>📦</span>
+      <h3>Pantry Tracker</h3>
+      <p>Manage available ingredients</p>
+    </div>
+
+    <div class="card" onclick="goRecipes()">
+      <span>🤖</span>
+      <h3>AI Recipes</h3>
+      <p>Get smart recipe suggestions</p>
+    </div>
+
+    <div class="card" onclick="goSaved()">
+      <span>⭐</span>
+      <h3>Saved Recipes</h3>
+      <p>Your favorites</p>
+    </div>
+  </div>
+
+  <h3 class="section-title">Advanced Features</h3>
+  <div class="grid">
+    <div class="card" onclick="goExpiry()">
+      <span>⏰</span>
+      <h3>Expiry Alerts</h3>
+      <p>Reduce food wastage</p>
+    </div>
+
+    <div class="card" onclick="goNutrition()">
+      <span>🥗</span>
+      <h3>Nutrition Info</h3>
+      <p>Health & calories</p>
+    </div>
+
+    <div class="card" onclick="goProfile()">
+      <span>👤</span>
+      <h3>User Profile</h3>
+      <p>Account preferences</p>
+    </div>
+  </div>
+
+  <div class="footer-note">
+    ChefBot – Smart Cooking Made Simple 🍽️
+  </div>
+
+</div>
+
+<!-- SCRIPT -->
+<script>
+function goPantry(){
+  window.location.href = "pantry.html";
+}
+
+function goRecipes(){
+  window.location.href = "recipes.html";
+}
+
+function goSaved(){
+  window.location.href = "saved-recipes.html";
+}
+
+function goExpiry(){
+  window.location.href = "expiry-alerts.html";
+}
+
+function goNutrition(){
+  window.location.href = "nutrition.html";
+}
+
+function goProfile(){
+  window.location.href = "profile.html";
+}
+
+/* ✅ THIS IS THE FIX */
+function logout(){
+  window.location.href = "logout.html";
+}
+</script>
+
+</body>
+</html>
+
+
+
+####################################login.css###########################
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background:
+        linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.35)),
+        url("bg_new.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* Overlay */
+.overlay {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Card */
+.login-card {
+    background: rgba(255, 255, 255, 0.92);
+    padding: 40px;
+    width: 380px;
+    border-radius: 18px;
+    text-align: center;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+}
+
+.login-card h1 {
+    font-size: 2.2rem;
+    margin-bottom: 6px;
+}
+
+.subtitle {
+    font-size: 0.95rem;
+    color: #555;
+    margin-bottom: 22px;
+}
+
+/* Inputs */
+.login-card input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 14px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    font-size: 0.95rem;
+}
+
+/* Button */
+.login-btn {
+    width: 100%;
+    padding: 12px;
+    background: #6366f1;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 1rem;
+    cursor: pointer;
+    margin-top: 6px;
+}
+
+.login-btn:hover {
+    background: #4f46e5;
+}
+
+/* Links */
+.link-text {
+    margin-top: 16px;
+    font-size: 0.9rem;
+}
+
+.link-text span {
+    color: #6366f1;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+
+
+
+
+#####################################script.js########################
+
+
+
+function goLogin() {
+    window.location.href = "login.html";
+}
+
+function goRegister() {
+    window.location.href = "register.html";
+}
+
+function logout() {
+    window.location.href = "index.html";
+}
+
+function loginUser(event) {
+    event.preventDefault();
+    window.location.href = "dashboard.html";
+}
+
+
+
+
+###################################expiry-alerts.html#########################
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>ChefBot | Expiry Alerts</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+body{
+  min-height:100vh;
+  background:
+    linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.35)),
+    url("bg_new.jpg");
+  background-size:cover;
+  background-position:center;
+  color:#111;
+}
+
+/* HEADER */
+.header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:18px 50px;
+  background:rgba(255,255,255,0.75);
+  backdrop-filter: blur(8px);
+  box-shadow:0 10px 30px rgba(0,0,0,0.25);
+}
+
+.header h1{
+  font-size:1.6rem;
+}
+
+.header button{
+  background:#111;
+  color:white;
+  border:none;
+  padding:10px 20px;
+  border-radius:22px;
+  cursor:pointer;
+}
+
+/* MAIN */
+.main{
+  max-width:1000px;
+  margin:60px auto 80px;
+}
+
+/* INFO */
+.info{
+  background:rgba(255,255,255,0.78);
+  backdrop-filter: blur(8px);
+  padding:30px;
+  border-radius:26px;
+  text-align:center;
+  box-shadow:0 20px 40px rgba(0,0,0,0.3);
+  margin-bottom:40px;
+}
+
+.info h2{
+  font-size:2.2rem;
+}
+
+.info p{
+  margin-top:10px;
+  color:#374151;
+}
+
+/* GRID */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:30px;
+}
+
+/* CARD */
+.card{
+  background:rgba(255,255,255,0.78);
+  backdrop-filter: blur(8px);
+  padding:26px;
+  border-radius:24px;
+  box-shadow:0 20px 40px rgba(0,0,0,0.3);
+}
+
+.card h3{
+  font-size:1.3rem;
+}
+
+.card p{
+  margin-top:8px;
+  font-size:0.95rem;
+  color:#374151;
+}
+
+input[type="date"]{
+  margin-top:12px;
+  padding:8px;
+  border-radius:10px;
+  border:1px solid #ccc;
+}
+
+.alert{
+  margin-top:12px;
+  font-weight:600;
+}
+
+.safe{
+  color:#16a34a;
+}
+
+.warning{
+  color:#f59e0b;
+}
+
+.danger{
+  color:#ef4444;
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <h1>⏰ Expiry Alerts</h1>
+  <button onclick="goDashboard()">← Dashboard</button>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+  <!-- INFO -->
+  <div class="info">
+    <h2>Ingredient Expiry Tracker</h2>
+    <p>Stay alert and reduce food wastage</p>
+  </div>
+
+  <!-- ALERT GRID -->
+  <div class="grid" id="alertGrid"></div>
+
+</div>
+
+<script src="script.js"></script>
+
+<script>
+const pantry = JSON.parse(localStorage.getItem("chefbotPantry")) || [];
+const grid = document.getElementById("alertGrid");
+
+function daysBetween(date1, date2){
+  const diff = date2 - date1;
+  return Math.ceil(diff / (1000 * 60 * 60 * 24));
+}
+
+function showAlerts(){
+  grid.innerHTML = "";
+
+  if(pantry.length === 0){
+    grid.innerHTML = "<p style='color:white;text-align:center;'>No pantry items found.</p>";
+    return;
+  }
+
+  pantry.forEach(item => {
+    const card = document.createElement("div");
+    card.className = "card";
+
+    card.innerHTML = `
+      <h3>${item}</h3>
+      <p>Select expiry date:</p>
+      <input type="date" onchange="checkExpiry(this, '${item}')">
+      <div class="alert" id="alert-${item.replace(/\s+/g,'')}"></div>
+    `;
+
+    grid.appendChild(card);
+  });
+}
+
+function checkExpiry(input, item){
+  const today = new Date();
+  const expiry = new Date(input.value);
+  const days = daysBetween(today, expiry);
+
+  const alertBox = document.getElementById(
+    "alert-" + item.replace(/\s+/g,'')
+  );
+
+  if(days > 7){
+    alertBox.innerHTML = "✅ Safe to use";
+    alertBox.className = "alert safe";
+  } else if(days > 2){
+    alertBox.innerHTML = "⚠ Use soon (" + days + " days left)";
+    alertBox.className = "alert warning";
+  } else {
+    alertBox.innerHTML = "❌ Expiring very soon!";
+    alertBox.className = "alert danger";
+  }
+}
+
+function goDashboard(){
+  window.location.href = "dashboard.html";
+}
+
+showAlerts();
+</script>
+
+</body>
+</html>
+
+
+
+
+#########################################logout.html#############################
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>ChefBot | Logout</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+body{
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:
+    linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.35)),
+    url("bg_new.jpg");
+  background-size:cover;
+  background-position:center;
+}
+
+.box{
+  background:rgba(255,255,255,0.8);
+  backdrop-filter: blur(8px);
+  padding:50px;
+  border-radius:26px;
+  text-align:center;
+  box-shadow:0 30px 60px rgba(0,0,0,0.35);
+}
+
+.box h2{
+  font-size:2rem;
+  margin-bottom:12px;
+}
+
+.box p{
+  font-size:1rem;
+  color:#374151;
+  margin-bottom:30px;
+}
+
+.box button{
+  background:#111;
+  color:white;
+  border:none;
+  padding:12px 26px;
+  border-radius:22px;
+  cursor:pointer;
+  font-weight:600;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+  <h2>Logged Out Successfully</h2>
+  <p>You have been safely logged out of ChefBot</p>
+  <button onclick="goHome()">Go to Home</button>
+</div>
+
+<script>
+/* CLEAR SESSION DATA */
+localStorage.clear();
+
+/* REDIRECT AFTER 2 SECONDS */
+setTimeout(() => {
+  window.location.href = "index.html";
+}, 2000);
+
+function goHome(){
+  window.location.href = "index.html";
+}
+</script>
+
+</body>
+</html>
+
+
+
+
+
+##################################nutrition.html#######################
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>ChefBot | Nutrition Information</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+body{
+  min-height:100vh;
+  background:
+    linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.35)),
+    url("bg_new.jpg");
+  background-size:cover;
+  background-position:center;
+  color:#111;
+}
+
+/* HEADER */
+.header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:18px 50px;
+  background:rgba(255,255,255,0.75);
+  backdrop-filter: blur(8px);
+  box-shadow:0 10px 30px rgba(0,0,0,0.25);
+}
+
+.header h1{
+  font-size:1.6rem;
+}
+
+.header button{
+  background:#111;
+  color:white;
+  border:none;
+  padding:10px 20px;
+  border-radius:22px;
+  cursor:pointer;
+}
+
+/* MAIN */
+.main{
+  max-width:1100px;
+  margin:60px auto 80px;
+}
+
+/* INFO */
+.info{
+  background:rgba(255,255,255,0.78);
+  backdrop-filter: blur(8px);
+  padding:30px;
+  border-radius:26px;
+  text-align:center;
+  box-shadow:0 20px 40px rgba(0,0,0,0.3);
+  margin-bottom:40px;
+}
+
+.info h2{
+  font-size:2.2rem;
+}
+
+.info p{
+  margin-top:10px;
+  color:#374151;
+}
+
+/* GRID */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:30px;
+}
+
+/* CARD */
+.card{
+  background:rgba(255,255,255,0.78);
+  backdrop-filter: blur(8px);
+  padding:28px;
+  border-radius:24px;
+  box-shadow:0 20px 40px rgba(0,0,0,0.3);
+}
+
+.card h3{
+  font-size:1.4rem;
+}
+
+.card ul{
+  margin-top:12px;
+  padding-left:18px;
+}
+
+.card li{
+  margin-bottom:8px;
+  color:#374151;
+}
+
+/* HEALTH TAG */
+.tag{
+  margin-top:14px;
+  display:inline-block;
+  padding:6px 14px;
+  border-radius:20px;
+  font-size:0.85rem;
+  font-weight:600;
+  background:#dcfce7;
+  color:#166534;
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <h1>🥗 Nutrition Info</h1>
+  <button onclick="goDashboard()">← Dashboard</button>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+  <!-- INFO -->
+  <div class="info">
+    <h2>Nutrition Breakdown</h2>
+    <p>Health insights for recommended recipes</p>
+  </div>
+
+  <!-- NUTRITION CARDS -->
+  <div class="grid">
+
+    <div class="card">
+      <h3>Vegetable Fried Rice</h3>
+      <ul>
+        <li>Calories: 320 kcal</li>
+        <li>Carbohydrates: 45 g</li>
+        <li>Protein: 8 g</li>
+        <li>Fat: 10 g</li>
+      </ul>
+      <span class="tag">Balanced Meal</span>
+    </div>
+
+    <div class="card">
+      <h3>Tomato Curry</h3>
+      <ul>
+        <li>Calories: 180 kcal</li>
+        <li>Carbohydrates: 20 g</li>
+        <li>Protein: 4 g</li>
+        <li>Fat: 8 g</li>
+      </ul>
+      <span class="tag">Low Calorie</span>
+    </div>
+
+    <div class="card">
+      <h3>Mixed Veg Salad</h3>
+      <ul>
+        <li>Calories: 120 kcal</li>
+        <li>Carbohydrates: 15 g</li>
+        <li>Protein: 3 g</li>
+        <li>Fat: 5 g</li>
+      </ul>
+      <span class="tag">Healthy Choice</span>
+    </div>
+
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+
+<script>
+function goDashboard(){
+  window.location.href = "dashboard.html";
+}
+</script>
+
+</body>
+</html>
+
+
+
+
+##########################################pantry.html#########################
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>ChefBot | Pantry Tracker</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+body{
+  min-height:100vh;
+  background:
+    linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.35)),
+    url("bg_new.jpg");
+  background-size:cover;
+  background-position:center;
+  color:#111;
+}
+
+/* HEADER */
+.header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:18px 50px;
+  background:rgba(255,255,255,0.75);
+  backdrop-filter: blur(8px);
+  box-shadow:0 10px 30px rgba(0,0,0,0.25);
+}
+
+.header h1{
+  font-size:1.6rem;
+}
+
+.header button{
+  background:#111;
+  color:white;
+  border:none;
+  padding:10px 20px;
+  border-radius:22px;
+  cursor:pointer;
+}
+
+/* MAIN */
+.main{
+  max-width:900px;
+  margin:60px auto;
+  padding:40px;
+  background:rgba(255,255,255,0.75);
+  backdrop-filter: blur(8px);
+  border-radius:26px;
+  box-shadow:0 25px 50px rgba(0,0,0,0.3);
+}
+
+/* TITLE */
+.main h2{
+  text-align:center;
+  font-size:2rem;
+  margin-bottom:10px;
+}
+
+.main p{
+  text-align:center;
+  color:#374151;
+  margin-bottom:30px;
+}
+
+/* INPUT */
+.input-box{
+  display:flex;
+  gap:12px;
+  margin-bottom:30px;
+}
+
+.input-box input{
+  flex:1;
+  padding:12px;
+  border-radius:12px;
+  border:1px solid #ccc;
+}
+
+.input-box button{
+  background:#22c55e;
+  color:white;
+  border:none;
+  padding:12px 22px;
+  border-radius:12px;
+  cursor:pointer;
+  font-weight:600;
+}
+
+/* LIST */
+ul{
+  list-style:none;
+}
+
+li{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:12px 16px;
+  background:#f9fafb;
+  border-radius:12px;
+  margin-bottom:12px;
+}
+
+li button{
+  background:#ef4444;
+  color:white;
+  border:none;
+  padding:6px 14px;
+  border-radius:12px;
+  cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <h1>📦 Pantry Tracker</h1>
+  <button onclick="goDashboard()">← Dashboard</button>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+  <h2>Your Ingredients</h2>
+  <p>Add the ingredients you currently have at home</p>
+
+  <div class="input-box">
+    <input type="text" id="ingredientInput" placeholder="Enter ingredient (e.g. Tomato)">
+    <button onclick="addIngredient()">Add</button>
+  </div>
+
+  <ul id="ingredientList"></ul>
+</div>
+
+<script src="script.js"></script>
+
+<script>
+let ingredients = JSON.parse(localStorage.getItem("chefbotPantry")) || [];
+
+function displayIngredients(){
+  const list = document.getElementById("ingredientList");
+  list.innerHTML = "";
+
+  ingredients.forEach((item, index) => {
+    const li = document.createElement("li");
+    li.innerHTML = `
+      <span>${item}</span>
+      <button onclick="removeIngredient(${index})">Remove</button>
+    `;
+    list.appendChild(li);
+  });
+
+  localStorage.setItem("chefbotPantry", JSON.stringify(ingredients));
+}
+
+function addIngredient(){
+  const input = document.getElementById("ingredientInput");
+  const value = input.value.trim();
+
+  if(value === "") return;
+
+  ingredients.push(value);
+  input.value = "";
+  displayIngredients();
+}
+
+function removeIngredient(index){
+  ingredients.splice(index,1);
+  displayIngredients();
+}
+
+function goDashboard(){
+  window.location.href = "dashboard.html";
+}
+
+displayIngredients();
+</script>
+
+</body>
+</html>
+
+
+
+
+
+#############################profile.html################
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>ChefBot | Profile</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+body{
+  min-height:100vh;
+  background:
+    linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.35)),
+    url("bg_new.jpg");
+  background-size:cover;
+  background-position:center;
+  color:#111;
+}
+
+/* HEADER */
+.header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:18px 50px;
+  background:rgba(255,255,255,0.75);
+  backdrop-filter: blur(8px);
+  box-shadow:0 10px 30px rgba(0,0,0,0.25);
+}
+
+.header h1{
+  font-size:1.6rem;
+}
+
+.header button{
+  background:#111;
+  color:white;
+  border:none;
+  padding:10px 20px;
+  border-radius:22px;
+  cursor:pointer;
+}
+
+/* MAIN */
+.main{
+  max-width:900px;
+  margin:60px auto 80px;
+}
+
+/* PROFILE CARD */
+.card{
+  background:rgba(255,255,255,0.78);
+  backdrop-filter: blur(8px);
+  padding:40px;
+  border-radius:28px;
+  box-shadow:0 25px 50px rgba(0,0,0,0.3);
+}
+
+/* TITLE */
+.card h2{
+  font-size:2.2rem;
+  margin-bottom:6px;
+}
+
+.subtitle{
+  color:#374151;
+  margin-bottom:30px;
+}
+
+/* INFO ROW */
+.info{
+  display:grid;
+  grid-template-columns:1fr 2fr;
+  row-gap:18px;
+  column-gap:20px;
+  margin-bottom:40px;
+}
+
+.label{
+  font-weight:600;
+  color:#111;
+}
+
+.value{
+  color:#374151;
+}
+
+/* PREFERENCES */
+.section-title{
+  font-size:1.4rem;
+  margin-bottom:16px;
+}
+
+.prefs{
+  display:flex;
+  gap:20px;
+  flex-wrap:wrap;
+}
+
+.pref{
+  background:#f3f4f6;
+  padding:12px 20px;
+  border-radius:20px;
+  font-weight:500;
+}
+
+/* BUTTONS */
+.actions{
+  margin-top:40px;
+  display:flex;
+  gap:16px;
+}
+
+.actions button{
+  background:#6366f1;
+  color:white;
+  border:none;
+  padding:12px 24px;
+  border-radius:18px;
+  cursor:pointer;
+}
+
+.logout-btn{
+  background:#ef4444;
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <h1>👤 Profile</h1>
+  <button onclick="goDashboard()">← Dashboard</button>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+  <div class="card">
+
+    <h2>User Profile</h2>
+    <p class="subtitle">Manage your personal preferences</p>
+
+    <!-- USER INFO -->
+    <div class="info">
+      <div class="label">Username</div>
+      <div class="value">ChefBot User</div>
+
+      <div class="label">Email</div>
+      <div class="value">user@example.com</div>
+
+      <div class="label">Account Type</div>
+      <div class="value">Standard</div>
+    </div>
+
+    <!-- PREFERENCES -->
+    <h3 class="section-title">Food Preferences</h3>
+    <div class="prefs">
+      <div class="pref">🥦 Vegetarian</div>
+      <div class="pref">🔥 Low Oil</div>
+      <div class="pref">⏱ Quick Recipes</div>
+    </div>
+
+    <!-- ACTIONS -->
+    <div class="actions">
+      <button onclick="alert('Edit Profile feature')">Edit Profile</button>
+      <button class="logout-btn" onclick="logout()">Logout</button>
+    </div>
+
+  </div>
+</div>
+
+<script src="script.js"></script>
+
+<script>
+function goDashboard(){
+  window.location.href = "dashboard.html";
+}
+</script>
+
+</body>
+</html>
+
+
+
+
+
+
+#######################################recipe-details.html######################
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>ChefBot | Recipe Details</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+body{
+  min-height:100vh;
+  background:
+    linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.35)),
+    url("bg_new.jpg");
+  background-size:cover;
+  background-position:center;
+  color:#111;
+}
+
+/* HEADER */
+.header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:18px 50px;
+  background:rgba(255,255,255,0.75);
+  backdrop-filter: blur(8px);
+  box-shadow:0 10px 30px rgba(0,0,0,0.25);
+}
+
+.header h1{
+  font-size:1.6rem;
+}
+
+.header button{
+  background:#111;
+  color:white;
+  border:none;
+  padding:10px 20px;
+  border-radius:22px;
+  cursor:pointer;
+}
+
+/* MAIN */
+.main{
+  max-width:900px;
+  margin:50px auto 80px;
+}
+
+/* CARD */
+.card{
+  background:rgba(255,255,255,0.78);
+  backdrop-filter: blur(8px);
+  padding:40px;
+  border-radius:28px;
+  box-shadow:0 25px 50px rgba(0,0,0,0.3);
+}
+
+/* TITLE */
+.card h2{
+  font-size:2.2rem;
+  margin-bottom:10px;
+}
+
+.time{
+  color:#374151;
+  font-size:0.95rem;
+  margin-bottom:24px;
+}
+
+/* SECTION */
+.section{
+  margin-bottom:30px;
+}
+
+.section h3{
+  font-size:1.4rem;
+  margin-bottom:12px;
+}
+
+/* LIST */
+ul{
+  list-style:disc;
+  padding-left:20px;
+}
+
+li{
+  margin-bottom:8px;
+  color:#374151;
+}
+
+/* STEPS */
+.steps li{
+  margin-bottom:14px;
+}
+
+/* BUTTON */
+.back-btn{
+  margin-top:30px;
+  background:#6366f1;
+  color:white;
+  border:none;
+  padding:12px 24px;
+  border-radius:18px;
+  cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <h1>🍽 Recipe Details</h1>
+  <button onclick="goRecipes()">← Back to Recipes</button>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+  <div class="card" id="recipeCard"></div>
+</div>
+
+<script src="script.js"></script>
+
+<script>
+// Dummy recipe details database
+const recipeDetails = {
+  "Vegetable Fried Rice": {
+    time: "25 minutes",
+    ingredients: ["Rice", "Onion", "Carrot", "Beans", "Soy Sauce"],
+    steps: [
+      "Cook rice and allow it to cool.",
+      "Heat oil in a pan and sauté onions.",
+      "Add vegetables and stir-fry for 5 minutes.",
+      "Add cooked rice and soy sauce.",
+      "Mix well and cook for 5 minutes."
+    ]
+  },
+  "Tomato Curry": {
+    time: "20 minutes",
+    ingredients: ["Tomato", "Onion", "Spices", "Oil"],
+    steps: [
+      "Heat oil and sauté onions.",
+      "Add chopped tomatoes and cook until soft.",
+      "Add spices and simmer for 10 minutes.",
+      "Serve hot with rice or roti."
+    ]
+  }
+};
+
+// Get recipe name from URL
+const params = new URLSearchParams(window.location.search);
+const recipeName = params.get("name");
+
+const card = document.getElementById("recipeCard");
+
+if(recipeDetails[recipeName]){
+  const recipe = recipeDetails[recipeName];
+
+  card.innerHTML = `
+    <h2>${recipeName}</h2>
+    <div class="time">⏱ Cooking Time: ${recipe.time}</div>
+
+    <div class="section">
+      <h3>Ingredients</h3>
+      <ul>
+        ${recipe.ingredients.map(i => `<li>${i}</li>`).join("")}
+      </ul>
+    </div>
+
+    <div class="section">
+      <h3>Cooking Steps</h3>
+      <ul class="steps">
+        ${recipe.steps.map(s => `<li>${s}</li>`).join("")}
+      </ul>
+    </div>
+
+    <button class="back-btn" onclick="goRecipes()">Back</button>
+  `;
+} else {
+  card.innerHTML = "<p>Recipe not found.</p>";
+}
+
+function goRecipes(){
+  window.location.href = "recipes.html";
+}
+</script>
+
+</body>
+</html>
+
+
+
+#######################################recipes.html#########################
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>ChefBot | AI Recipe Recommendations</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+body{
+  min-height:100vh;
+  background:
+    linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.35)),
+    url("bg_new.jpg");
+  background-size:cover;
+  background-position:center;
+  color:#111;
+}
+
+/* HEADER */
+.header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:18px 50px;
+  background:rgba(255,255,255,0.75);
+  backdrop-filter: blur(8px);
+  box-shadow:0 10px 30px rgba(0,0,0,0.25);
+}
+
+.header h1{
+  font-size:1.6rem;
+}
+
+.header button{
+  background:#111;
+  color:white;
+  border:none;
+  padding:10px 20px;
+  border-radius:22px;
+  cursor:pointer;
+}
+
+/* MAIN */
+.main{
+  max-width:1100px;
+  margin:50px auto 80px;
+  padding:40px;
+}
+
+/* INFO BOX */
+.info{
+  background:rgba(255,255,255,0.75);
+  backdrop-filter: blur(8px);
+  padding:30px;
+  border-radius:26px;
+  text-align:center;
+  box-shadow:0 20px 40px rgba(0,0,0,0.3);
+  margin-bottom:40px;
+}
+
+.info h2{
+  font-size:2.2rem;
+}
+
+.info p{
+  margin-top:10px;
+  color:#374151;
+}
+
+/* GRID */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:30px;
+}
+
+/* CARD */
+.card{
+  background:rgba(255,255,255,0.78);
+  backdrop-filter: blur(8px);
+  padding:30px;
+  border-radius:24px;
+  box-shadow:0 20px 40px rgba(0,0,0,0.3);
+  transition:transform 0.3s;
+}
+
+.card:hover{
+  transform:translateY(-8px);
+}
+
+.card h3{
+  font-size:1.4rem;
+}
+
+.card p{
+  margin-top:8px;
+  color:#374151;
+  font-size:0.95rem;
+}
+
+.match{
+  margin-top:14px;
+  font-weight:600;
+  color:#16a34a;
+}
+
+.time{
+  margin-top:6px;
+  font-size:0.9rem;
+  color:#374151;
+}
+
+.view-btn{
+  margin-top:16px;
+  background:#6366f1;
+  color:white;
+  border:none;
+  padding:10px 18px;
+  border-radius:14px;
+  cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <h1>🤖 AI Recipes</h1>
+  <button onclick="goDashboard()">← Dashboard</button>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+  <!-- INFO -->
+  <div class="info">
+    <h2>Recommended Recipes</h2>
+    <p>Based on the ingredients available in your pantry</p>
+  </div>
+
+  <!-- RECIPES -->
+  <div class="grid" id="recipeGrid"></div>
+
+</div>
+
+<script src="script.js"></script>
+
+<script>
+// Dummy recipe database (AI demo)
+const recipes = [
+  { name: "Vegetable Fried Rice", ingredients: ["rice","onion","carrot"], time: "25 mins" },
+  { name: "Tomato Curry", ingredients: ["tomato","onion"], time: "20 mins" },
+  { name: "Mixed Veg Salad", ingredients: ["carrot","cucumber","tomato"], time: "10 mins" },
+  { name: "Egg Omelette", ingredients: ["egg","onion"], time: "10 mins" },
+  { name: "Dal Fry", ingredients: ["dal","onion","tomato"], time: "30 mins" }
+];
+
+const pantry = JSON.parse(localStorage.getItem("chefbotPantry")) || [];
+const grid = document.getElementById("recipeGrid");
+
+function showRecipes(){
+  grid.innerHTML = "";
+
+  recipes.forEach(recipe => {
+    let matchCount = recipe.ingredients.filter(i =>
+      pantry.includes(i)
+    ).length;
+
+    if(matchCount > 0){
+      const matchPercent = Math.round(
+        (matchCount / recipe.ingredients.length) * 100
+      );
+
+      const card = document.createElement("div");
+      card.className = "card";
+
+      card.innerHTML = `
+        <h3>${recipe.name}</h3>
+        <p>Ingredients: ${recipe.ingredients.join(", ")}</p>
+        <div class="match">Match: ${matchPercent}%</div>
+        <div class="time">⏱ ${recipe.time}</div>
+        <button class="view-btn" onclick="viewRecipe('${recipe.name}')">
+          View Recipe
+        </button>
+      `;
+
+      grid.appendChild(card);
+    }
+  });
+
+  if(grid.innerHTML === ""){
+    grid.innerHTML = "<p style='color:white;text-align:center;'>No matching recipes found.</p>";
+  }
+}
+
+function viewRecipe(name){
+  alert("Recipe Details Page: " + name);
+}
+
+function goDashboard(){
+  window.location.href = "dashboard.html";
+}
+
+showRecipes();
+</script>
+
+</body>
+</html>
+
+
+
+
+###################################saved-recipes.html######################
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>ChefBot | Saved Recipes</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+body{
+  min-height:100vh;
+  background:
+    linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.35)),
+    url("bg_new.jpg");
+  background-size:cover;
+  background-position:center;
+  color:#111;
+}
+
+/* HEADER */
+.header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:18px 50px;
+  background:rgba(255,255,255,0.75);
+  backdrop-filter: blur(8px);
+  box-shadow:0 10px 30px rgba(0,0,0,0.25);
+}
+
+.header h1{
+  font-size:1.6rem;
+}
+
+.header button{
+  background:#111;
+  color:white;
+  border:none;
+  padding:10px 20px;
+  border-radius:22px;
+  cursor:pointer;
+}
+
+/* MAIN */
+.main{
+  max-width:1100px;
+  margin:60px auto 80px;
+  padding:20px;
+}
+
+/* INFO */
+.info{
+  background:rgba(255,255,255,0.78);
+  backdrop-filter: blur(8px);
+  padding:30px;
+  border-radius:26px;
+  text-align:center;
+  box-shadow:0 20px 40px rgba(0,0,0,0.3);
+  margin-bottom:40px;
+}
+
+.info h2{
+  font-size:2.2rem;
+}
+
+.info p{
+  margin-top:10px;
+  color:#374151;
+}
+
+/* GRID */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:30px;
+}
+
+/* CARD */
+.card{
+  background:rgba(255,255,255,0.78);
+  backdrop-filter: blur(8px);
+  padding:30px;
+  border-radius:24px;
+  box-shadow:0 20px 40px rgba(0,0,0,0.3);
+}
+
+.card h3{
+  font-size:1.4rem;
+}
+
+.card p{
+  margin-top:8px;
+  font-size:0.95rem;
+  color:#374151;
+}
+
+.remove-btn{
+  margin-top:14px;
+  background:#ef4444;
+  color:white;
+  border:none;
+  padding:8px 16px;
+  border-radius:14px;
+  cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <h1>⭐ Saved Recipes</h1>
+  <button onclick="goDashboard()">← Dashboard</button>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+  <!-- INFO -->
+  <div class="info">
+    <h2>Your Favorite Recipes</h2>
+    <p>Quick access to recipes you love</p>
+  </div>
+
+  <!-- SAVED RECIPES -->
+  <div class="grid" id="savedGrid"></div>
+
+</div>
+
+<script src="script.js"></script>
+
+<script>
+// Demo saved recipes (can be replaced with localStorage later)
+let savedRecipes = [
+  {
+    name: "Vegetable Fried Rice",
+    desc: "A quick and tasty rice-based meal."
+  },
+  {
+    name: "Tomato Curry",
+    desc: "Spicy and tangy curry perfect with rice."
+  }
+];
+
+const grid = document.getElementById("savedGrid");
+
+function displaySaved(){
+  grid.innerHTML = "";
+
+  if(savedRecipes.length === 0){
+    grid.innerHTML = "<p style='color:white;text-align:center;'>No saved recipes yet.</p>";
+    return;
+  }
+
+  savedRecipes.forEach((recipe, index) => {
+    const card = document.createElement("div");
+    card.className = "card";
+
+    card.innerHTML = `
+      <h3>${recipe.name}</h3>
+      <p>${recipe.desc}</p>
+      <button class="remove-btn" onclick="removeRecipe(${index})">Remove</button>
+    `;
+
+    grid.appendChild(card);
+  });
+}
+
+function removeRecipe(index){
+  savedRecipes.splice(index,1);
+  displaySaved();
+}
+
+function goDashboard(){
+  window.location.href = "dashboard.html";
+}
+
+displaySaved();
+</script>
+
+</body>
+</html>
+
+
+
+

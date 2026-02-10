@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>ChefBot | AI Recipe Recommendations</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+body{
+  min-height:100vh;
+  background:
+    linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.35)),
+    url("bg_new.jpg");
+  background-size:cover;
+  background-position:center;
+  color:#111;
+}
+
+/* HEADER */
+.header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:18px 50px;
+  background:rgba(255,255,255,0.75);
+  backdrop-filter: blur(8px);
+  box-shadow:0 10px 30px rgba(0,0,0,0.25);
+}
+
+.header h1{
+  font-size:1.6rem;
+}
+
+.header button{
+  background:#111;
+  color:white;
+  border:none;
+  padding:10px 20px;
+  border-radius:22px;
+  cursor:pointer;
+}
+
+/* MAIN */
+.main{
+  max-width:1100px;
+  margin:50px auto 80px;
+  padding:40px;
+}
+
+/* INFO BOX */
+.info{
+  background:rgba(255,255,255,0.75);
+  backdrop-filter: blur(8px);
+  padding:30px;
+  border-radius:26px;
+  text-align:center;
+  box-shadow:0 20px 40px rgba(0,0,0,0.3);
+  margin-bottom:40px;
+}
+
+.info h2{
+  font-size:2.2rem;
+}
+
+.info p{
+  margin-top:10px;
+  color:#374151;
+}
+
+/* GRID */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:30px;
+}
+
+/* CARD */
+.card{
+  background:rgba(255,255,255,0.78);
+  backdrop-filter: blur(8px);
+  padding:30px;
+  border-radius:24px;
+  box-shadow:0 20px 40px rgba(0,0,0,0.3);
+  transition:transform 0.3s;
+}
+
+.card:hover{
+  transform:translateY(-8px);
+}
+
+.card h3{
+  font-size:1.4rem;
+}
+
+.card p{
+  margin-top:8px;
+  color:#374151;
+  font-size:0.95rem;
+}
+
+.match{
+  margin-top:14px;
+  font-weight:600;
+  color:#16a34a;
+}
+
+.time{
+  margin-top:6px;
+  font-size:0.9rem;
+  color:#374151;
+}
+
+.view-btn{
+  margin-top:16px;
+  background:#6366f1;
+  color:white;
+  border:none;
+  padding:10px 18px;
+  border-radius:14px;
+  cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <h1>🤖 AI Recipes</h1>
+  <button onclick="goDashboard()">← Dashboard</button>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+  <!-- INFO -->
+  <div class="info">
+    <h2>Recommended Recipes</h2>
+    <p>Based on the ingredients available in your pantry</p>
+  </div>
+
+  <!-- RECIPES -->
+  <div class="grid" id="recipeGrid"></div>
+
+</div>
+
+<script src="script.js"></script>
+
+<script>
+// Dummy recipe database (AI demo)
+const recipes = [
+  { name: "Vegetable Fried Rice", ingredients: ["rice","onion","carrot"], time: "25 mins" },
+  { name: "Tomato Curry", ingredients: ["tomato","onion"], time: "20 mins" },
+  { name: "Mixed Veg Salad", ingredients: ["carrot","cucumber","tomato"], time: "10 mins" },
+  { name: "Egg Omelette", ingredients: ["egg","onion"], time: "10 mins" },
+  { name: "Dal Fry", ingredients: ["dal","onion","tomato"], time: "30 mins" }
+];
+
+const pantry = JSON.parse(localStorage.getItem("chefbotPantry")) || [];
+const grid = document.getElementById("recipeGrid");
+
+function showRecipes(){
+  grid.innerHTML = "";
+
+  recipes.forEach(recipe => {
+    let matchCount = recipe.ingredients.filter(i =>
+      pantry.includes(i)
+    ).length;
+
+    if(matchCount > 0){
+      const matchPercent = Math.round(
+        (matchCount / recipe.ingredients.length) * 100
+      );
+
+      const card = document.createElement("div");
+      card.className = "card";
+
+      card.innerHTML = `
+        <h3>${recipe.name}</h3>
+        <p>Ingredients: ${recipe.ingredients.join(", ")}</p>
+        <div class="match">Match: ${matchPercent}%</div>
+        <div class="time">⏱ ${recipe.time}</div>
+        <button class="view-btn" onclick="viewRecipe('${recipe.name}')">
+          View Recipe
+        </button>
+      `;
+
+      grid.appendChild(card);
+    }
+  });
+
+  if(grid.innerHTML === ""){
+    grid.innerHTML = "<p style='color:white;text-align:center;'>No matching recipes found.</p>";
+  }
+}
+
+function viewRecipe(name){
+  alert("Recipe Details Page: " + name);
+}
+
+function goDashboard(){
+  window.location.href = "dashboard.html";
+}
+
+showRecipes();
+</script>
+
+</body>
+</html>
+
+
+
+
